@@ -1,0 +1,3 @@
+196 exact rational samples and 980 factorization evaluations passed
+64 admissible X=-1 samples gave real z strictly between -8G and -4G
+G=2, q=pi: free vertical segment at Re z=-8 and additional fiber value z=-11

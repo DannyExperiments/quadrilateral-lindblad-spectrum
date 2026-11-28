@@ -1,0 +1,5 @@
+'Q3190.cubic_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q3190.quadratic_modulus_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q3190.discriminant_negative_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q3190.normalized_diagonal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q3190.normalized_diagonal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,103 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Spec}{\operatorname{spec}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\dd}{\,\mathrm{d}}
+\title{The quadrilateral spectrum of a non-normal lattice Lindbladian}
+\author{DannyExperiments}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We prove Klausen's Conjecture 5.5 for the nearest-neighbor zero-phase dissipator on the Hilbert--Schmidt class of the infinite line. A center-coordinate Fourier transform reduces the generator to tridiagonal Laurent operators with rank-one corrections. The exterior-branch determinant factors into a linear and a quadratic term. Their roots exclude additional spectrum outside the free quadrilateral for every positive coupling.
+\end{abstract}
+\maketitle
+
+\section{The model}
+Take $\mathcal H=\ell^2(\mathbb Z)$ with $S\delta_x=\delta_{x+1}$, $A=S+S^*$, and $H=-A$. For $k\in\mathbb Z$, set
+\[
+L_k=|\delta_k+\delta_{k+1}\rangle\langle\delta_k-\delta_{k+1}|.
+\]
+For $G>0$ consider the generator $\mathcal L$ on $\HS(\mathcal H)$ defined by
+\[
+\mathcal L\rho=-i[H,\rho]
+ +G\sum_k\bigl(L_k\rho L_k^*-\tfrac12\{L_k^*L_k,\rho\}\bigr).
+\]
+Use $\mathcal T$ for the same operator with the jump term $G\sum_k L_k\rho L_k^*$ omitted. The formula is interpreted first on finite matrix kernels and then by bounded extension. This is the case $l=1,\delta=0$ of Klausen's equation (30), and the equality below is Conjecture 5.5 in \cite{Klausen25}.
+
+\begin{theorem}
+For every $G>0$,
+\[
+\Spec(\mathcal L)=\Spec(\mathcal T)=D_G:=\conv\{-8G,-4i,0,4i\}.
+\]
+\end{theorem}
+
+\section{Fourier fibers and the lower inclusion}
+The sum of $L_k^*L_k$ is $4I-2A$, so the non-jump part is $i[A,\rho]+G(A\rho+\rho A-4\rho)$. Identify Hilbert--Schmidt operators with square-summable kernels and apply
+\[
+f_r(q)=\sum_{j\in\mathbb Z} e^{-iq(j+r/2)}\rho_{j+r,j},\qquad -\pi\le q\le\pi.
+\]
+This is unitary into $L^2([-\pi,\pi],\ell^2(\mathbb Z),\dd q/(2\pi))$ by the Fourier isometry at each fixed difference $r$. With $c=\cos(q/2)$ and $s=\sin(q/2)$, the fiber of $\mathcal T$ is
+\[
+(T_q f)_r=-4Gf_r+a f_{r-1}+b f_{r+1},\qquad
+a=2(Gc+s),\qquad b=2(Gc-s).
+\]
+Indeed the two terms contributing to $f_{r-1}$ have coefficients $(G+i)e^{-iq/2}$ and $(G-i)e^{iq/2}$. Reverse the phases for the other shift. The jump scalar from bond $k$ is $\rho_{k,k}+\rho_{k+1,k+1}-\rho_{k,k+1}-\rho_{k+1,k}$. At the center $k+1/2$ its Fourier transform is $2cf_0-f_1-f_{-1}$. The two diagonal outputs add with phases $e^{\pm iq/2}$ and the two off-diagonal outputs have unit phase at that center. Thus the full fiber is $T_q+Gvu^\top$, where $v=(1,2c,1)^\top$, $u=(-1,2c,-1)^\top$ on coordinates $(-1,0,1)$, zero elsewhere. These formulas give the bounded extensions and norm continuity on the closed parameter interval.
+
+Applying Fourier in $r$ with positive exponential gives the symbol
+\[
+-4G+4Gc\cos\theta+4is\sin\theta.
+\]
+Setting $d_\pm=\cos(q/2\pm\theta)$ expresses the symbol as
+\[
+-4G+2G(d_++d_-)+2i(d_--d_+).
+\]
+The pair ranges over $[-1,1]^2$. Given two angles with the desired cosines, alter one by a multiple of $2\pi$ so their sum lies in $[-\pi,\pi]$. This gives the closed quadrilateral $D_G$ as the union of the symbol curves, as in Proposition 5.4 of \cite{Klausen25}. The same set is the spectrum of the multiplication operator by that continuous symbol.
+
+Every symbol value belongs to the full spectrum. At any $q_0$ and $\theta_0$, truncate $e^{-ir\theta_0}$ to $n$ consecutive indices in $r\ge 2$ and normalize. The correction $vu^\top$ annihilates the truncated wave, and the free residual has bounded support near the two truncation points and norm $O(n^{-1/2})$. Localize each wave to a positive-measure interval about $q_0$ on which the operator norm change is at most $n^{-1/2}$, then normalize in the direct integral. One-sided intervals at $q_0=\pm\pi$ suffice. These unit approximate eigenvectors give the lower inclusion, including the boundary.
+
+\section{Solving the exterior determinant}
+Fix $z\notin D_G$ and any $q$. Set $\lambda=z+4G$ and $M=\max(|a|,|b|)$. The polynomial
+\[
+\xi^2-\lambda \xi+ab=0
+\]
+has a unique root with $|\xi|>M$. Indeed $M>0$ and the map $\xi\mapsto\xi+ab/\xi$ takes $|\xi|=M$ onto the free symbol curve translated by $4G$. The root count outside the circle therefore remains constant on the connected complement of $D_G+4G$, and it equals one for sufficiently large $|\lambda|$. This includes $ab=0$. Set $w=\xi-ab/\xi$, which is nonzero because $|ab|\le M^2<|\xi|^2$.
+
+The full fiber is singular at $z$ exactly if $1=G\,u^\top(z-T_q)^{-1}v$, by the rank-one inverse criterion. The Fourier numerator for this scalar is $4c^2-2-e^{2i\theta}-e^{-2i\theta}$. Its denominator factors as
+\[
+\lambda-ae^{i\theta}-be^{-i\theta}
+=\xi(1-(a/\xi)e^{i\theta})(1-(b/\xi)e^{-i\theta}).
+\]
+Both geometric series converge absolutely. The constant coefficient of the reciprocal denominator is $1/w$. After insertion of $e^{\pm 2i\theta}$ the constant coefficient is $(b/\xi)^2/w$ or $(a/\xi)^2/w$, respectively. Thus the singularity condition is
+\[
+1=\frac{G}{w}\left(4c^2-2-\frac{a^2+b^2}{\xi^2}\right).
+\]
+Write $X=\xi/(2G)$ and $t=s/G$. Since $ab=4G^2(c^2-t^2)$ and $a^2+b^2=8G^2(c^2+t^2)$, multiplication by $wX^2/(2G)$ gives the cubic
+\begin{align*}
+0&=X^3-(2c^2-1)X^2-(c^2-t^2)X+c^2+t^2\\
+ &= (X+1)(X^2-2c^2X+c^2+t^2).
+\end{align*}
+The quadratic discriminant is $-4[c^2(1-c^2)+t^2]\le0$, so its two roots each have modulus $\sqrt{c^2+t^2}$, also in the repeated case. This is at most $|c|+|t|=M/(2G)$, which excludes both roots on the exterior branch. The root $X=-1$ can satisfy the branch condition only when $|c|+|t|<1$. Its corresponding value
+\[
+z=\xi+ab/\xi-4G=-6G-2Gc^2+2Gt^2
+\]
+then lies on the real interval $(-8G,-4G)$, inside $D_G$. This contradicts the exterior hypothesis.
+
+Hence all full fibers invert at each fixed exterior $z$. Inversion is norm-continuous on the compact parameter interval, so the pointwise inverse has bounded norm uniformly in $q$ and inverts the direct integral. The theorem follows.
+
+\section{Worked example and scope}
+For $G=2,\ q=\pi/2$, one has $c^2=1/2$, $t^2=1/8$, and $|c|+|t|=3\sqrt 2/4>1$. None of the determinant roots lies on the admissible branch at this parameter. For $G=2,\ q=\pi$, the free fiber is the segment $-8+i[-4,4]$, and $c=0$, $|t|=1/2$. The factor $X+1$ gives $z=-11$, an additional value for this fiber that already belongs to the global diamond. The quadratic roots are excluded by the strict inequality at both parameters.
+
+Klausen established the free-spectrum inclusion and the rank-one characterization of additional spectrum. The contribution here is the exact exterior-branch exclusion. The statement concerns the infinite-volume Hilbert--Schmidt generator at range one and zero phase. The companion Lean file checks supporting algebra, while the Fourier analysis, operator inversion, and direct integral argument are given above.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
