@@ -1,3 +1,1 @@
-# Status
-
-Private release candidate, 29 November 2026. The mathematical proof passed independent review. A primary-source search found no earlier exact resolution in its scope. The compiled manuscript, illustrative animation, exact rational diagnostics and partial Lean check have local receipts. Remote check and release status are tracked by the release director.
+Internally reviewed, not peer reviewed. The manuscript gives the full proof for the stated model and hypotheses. The adjoining evidence matrix records the scope of computational and Lean checks. The literature review found no earlier exact resolution in the sources checked.
